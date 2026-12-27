@@ -1,0 +1,39 @@
+{
+  "name": "opencode-usage",
+  "version": "0.1.0",
+  "description": "Usage band and per-project, per-model and per-session usage page for OpenCode",
+  "type": "module",
+  "exports": {
+    "./tui": "./src/tui.js"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "peerDependencies": {
+    "@opencode/plugin": ">=2.5.1",
+    "@opentui/core": ">=0.8.0",
+    "@opentui/solid": ">=0.8.0",
+    "solid-js": ">=1.9.0"
+  },
+  "peerDependenciesMeta": {
+    "@opencode/plugin": {
+      "optional": true
+    },
+    "@opentui/core": {
+      "optional": true
+    },
+    "@opentui/solid": {
+      "optional": true
+    },
+    "solid-js": {
+      "optional": true
+    }
+  }
+}
