@@ -1,11 +1,17 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import { bar, columns, duration, heatmap, lastTurn, loadTrend, loadUsage, periods, sessionRows, shares } from "../src/usage.js"
+import tui from "../src/tui.js"
 
 const tokens = (input) => ({ input, output: 1, reasoning: 1, cache: { read: 1, write: 1 } })
 const step = (cost, created, completed) => ({ type: "assistant", cost, tokens: tokens(6), time: { created, completed } })
 const session = (id, updated, extra) => ({
   id, projectID: "p1", title: id, cost: 1, tokens: tokens(6), time: { created: 0, updated }, location: { directory: "C:\\code\\gone" }, ...extra,
+})
+
+test("the plugin entry has an id and a setup function", () => {
+  assert.equal(tui.id, "opencode-usage")
+  assert.equal(typeof tui.setup, "function")
 })
 
 test("lastTurn sums only the finished steps after the last prompt", () => {
