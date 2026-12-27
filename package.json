@@ -2,6 +2,7 @@
   "name": "opencode-usage",
   "version": "0.1.0",
   "description": "Usage band and per-project, per-model and per-session usage page for OpenCode",
+  "license": "Beerware",
   "type": "module",
   "exports": {
     "./tui": "./src/tui.js"
