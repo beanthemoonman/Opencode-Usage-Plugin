@@ -12,7 +12,7 @@ Usage tracking for the OpenCode TUI, modeled on [ponytail](https://github.com/Di
 
 ## Install locally
 
-Use OpenCode **2.5.1 through 2.6.x**. Clone this repository, then add its directory to `~/.config/opencode/cli.json` and restart OpenCode:
+Use OpenCode **2.5.1 through 2.7.x**. Clone this repository, then add its directory to `~/.config/opencode/cli.json` and restart OpenCode:
 
 ```json
 {
@@ -39,4 +39,4 @@ The board uses `experimental.session.stats`, which OpenCode may change without n
 
 ## Verify
 
-Run `npm test` for the calculation and chart tests. On Linux, set `USAGE_TEST_OPENCODE` to the absolute path of the OpenCode executable to include the integration test, which starts the OpenCode TUI with an isolated config, opens `/board` and steps through every view. CI runs both against OpenCode 2.5.1 and 2.6.7 on every push, and against the latest release on every push and every Monday. A failure on the latest leg is an early warning and doesn't block merges.
+Run `npm test` for the calculation and chart tests. On Linux, set `USAGE_TEST_OPENCODE` to the absolute path of the OpenCode executable to include the integration test, which starts the OpenCode TUI with an isolated config, opens `/board` and steps through every view. CI runs both against OpenCode 2.5.1, 2.6.7 and 2.7.0 on every push, and against the latest release on every push and every Monday. A failure on the latest leg is an early warning and doesn't block merges.
