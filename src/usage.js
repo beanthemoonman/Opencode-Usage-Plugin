@@ -10,6 +10,13 @@ const countFormat = new Intl.NumberFormat("en-US", { notation: "compact", maximu
 export const money = (value) => moneyFormat.format(value)
 export const count = (value) => countFormat.format(value)
 
+// Every request sends the conversation again, mostly from cache, so cache reads would swamp the rest in one number.
+export function tokenSplit(list) {
+  const cached = sum(list.map((tokens) => tokens.cache.read))
+  const tokens = sum(list.map(totalTokens)) - cached
+  return `${count(tokens)} tokens${cached > 0 ? ` + ${count(cached)} cached` : ""}`
+}
+
 export function duration(ms) {
   const seconds = Math.round(ms / 1000)
   if (seconds < 60) return `${seconds}s`
@@ -25,7 +32,7 @@ export function lastTurn(messages) {
   if (steps.length === 0) return
   return {
     cost: sum(steps.map((step) => step.cost ?? 0)),
-    tokens: sum(steps.map((step) => (step.tokens ? totalTokens(step.tokens) : 0))),
+    tokens: steps.flatMap((step) => step.tokens ?? []),
     time: sum(steps.map((step) => step.time.completed - step.time.created)),
   }
 }

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
-import { bar, columns, duration, heatmap, lastTurn, loadTrend, loadUsage, periods, sessionRows, shares } from "../src/usage.js"
+import { bar, columns, duration, heatmap, lastTurn, loadTrend, loadUsage, periods, sessionRows, shares, tokenSplit } from "../src/usage.js"
 import tui from "../src/tui.js"
 
 const tokens = (input) => ({ input, output: 1, reasoning: 1, cache: { read: 1, write: 1 } })
@@ -16,12 +16,18 @@ test("the plugin entry has an id and a setup function", () => {
 
 test("lastTurn sums only the finished steps after the last prompt", () => {
   const messages = [{ type: "user" }, step(9, 0, 9), { type: "user" }, step(1, 0, 2000), step(2, 3000, 4000), step(5, 5000)]
-  assert.deepEqual(lastTurn(messages), { cost: 3, tokens: 20, time: 3000 })
+  assert.deepEqual(lastTurn(messages), { cost: 3, tokens: [tokens(6), tokens(6)], time: 3000 })
 })
 
 test("lastTurn reports nothing when the prompt is not loaded or no step finished", () => {
   assert.equal(lastTurn([step(1, 0, 1)]), undefined)
   assert.equal(lastTurn([{ type: "user" }]), undefined)
+})
+
+test("tokenSplit keeps cache reads apart and counts everything else, cache writes included", () => {
+  const request = { input: 100, output: 20, reasoning: 30, cache: { read: 900, write: 0 } }
+  assert.equal(tokenSplit([request, request, request, request]), "600 tokens + 3.6K cached")
+  assert.equal(tokenSplit([{ ...request, cache: { read: 0, write: 50 } }]), "200 tokens")
 })
 
 test("sessionRows adds nested subagents to their root, filters by activity and sorts by it", () => {

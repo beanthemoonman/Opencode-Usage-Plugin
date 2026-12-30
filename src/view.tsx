@@ -1,7 +1,7 @@
 /** @jsxImportSource @opentui/solid */
 import { useTerminalDimensions } from "@opentui/solid"
 import { createMemo, createResource, createSignal, For, Match, Show, Switch } from "solid-js"
-import { bar, columns, count, duration, heatmap, lastTurn, loadTrend, loadUsage, money, shares, totalTokens } from "./usage.js"
+import { bar, columns, count, duration, heatmap, lastTurn, loadTrend, loadUsage, money, shares, tokenSplit, totalTokens } from "./usage.js"
 
 const RANGES = [
   { title: "7d", days: 7 },
@@ -39,17 +39,14 @@ function Band(props) {
     const session = context.data.session.get(props.sessionID)
     // Matches data.session.cost: a subagent's own session shows only itself.
     const ids = session?.parentID ? [props.sessionID] : context.data.session.family(props.sessionID)
-    return ids.reduce((total, id) => {
-      const info = context.data.session.get(id)
-      return total + (info ? totalTokens(info.tokens) : 0)
-    }, 0)
+    return ids.flatMap((id) => context.data.session.get(id)?.tokens ?? [])
   })
   const turn = createMemo(() => lastTurn(context.data.session.message.list(props.sessionID)))
   return (
-    <Show when={tokens() > 0}>
+    <Show when={tokens().some((item) => totalTokens(item) > 0)}>
       <text fg={context.theme.text.muted} wrapMode="none" truncate>
-        {`${money(context.data.session.cost(props.sessionID))} · ${count(tokens())} tokens`}
-        {turn() ? ` · last turn ${money(turn().cost)}, ${count(turn().tokens)} tokens, ${duration(turn().time)}` : ""}
+        {`${money(context.data.session.cost(props.sessionID))} · ${tokenSplit(tokens())}`}
+        {turn() ? ` · last turn ${money(turn().cost)}, ${tokenSplit(turn().tokens)}, ${duration(turn().time)}` : ""}
       </text>
     </Show>
   )

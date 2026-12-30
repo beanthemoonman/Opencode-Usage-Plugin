@@ -25,7 +25,7 @@ The plugin has no dependencies to install.
 
 ## Use it
 
-1. Open a session. The band above the prompt shows the session's cost and tokens (subagents included), plus the last turn's cost, tokens and model time (subagents not included).
+1. Open a session. The band above the prompt shows the session's cost and tokens (subagents included), plus the last turn's cost, tokens and model time (subagents not included). Tokens read from cache are counted separately: every model request reads the conversation again, so they add up quickly.
 2. Enter `/board` to open the board.
 3. Press `tab` and `shift+tab` to change view, `1`–`4` for 7, 30, 90 days or all history, and `esc` to go back.
 
